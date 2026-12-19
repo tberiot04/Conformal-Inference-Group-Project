@@ -145,14 +145,8 @@ write("star_real", "\n".join(lines) + "\n")
 # validation tables (appendix)
 # ---------------------------------------------------------------------------
 # Published Lei-Bickel values: averaged from power_CPT_expr.RData in the authors' repository
-# (normal X, normal errors, n/p = 40, one tested coefficient) and cached in data/lb_published.csv.
-LB_RDATA = ROOT.parent / "ext" / "CPT" / "data" / "power_CPT_expr.RData"
-if LB_RDATA.exists():
-    import pyreadr
-    _p = list(pyreadr.read_r(str(LB_RDATA)).values())[0]
-    _p = _p[(_p.Xdist == "normal") & (_p.epsdist == "normal") & (_p.ratio == 40) & (_p.ninds == 1)]
-    _p.groupby(["methods", "signal"]).power.mean().reset_index().to_csv(ROOT / "data" / "lb_published.csv", index=False)
-pub = pd.read_csv(ROOT / "data" / "lb_published.csv").set_index(["methods", "signal"]).power
+# (normal X, normal errors, n/p = 40, one tested coefficient), saved in lb_published.csv.
+pub = pd.read_csv(ROOT / "lb_published.csv").set_index(["methods", "signal"]).power
 lbraw = pd.read_csv(f"{RES}/val_lb_raw.csv")
 lb = lbraw.groupby(["method", "signal"]).rate.agg(["mean", "std", "count"])
 lb = pd.DataFrame({"rate": lb["mean"], "se": lb["std"] / np.sqrt(lb["count"])})   # SE across the 10 designs

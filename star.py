@@ -16,7 +16,7 @@ import tests as T
 from common import rng_for, RESULTS
 
 from common import ROOT
-DATA = str(ROOT / "data" / "star.csv")
+DATA = str(ROOT / "star.csv")
 B_PERM, K = 4999, 19
 OUTCOMES = [("girls", "share of girls", "null"), ("black", "share of Black pupils", "null"),
             ("freelunch", "share on free lunch", "null"), ("birthy", "mean birth year", "null"),

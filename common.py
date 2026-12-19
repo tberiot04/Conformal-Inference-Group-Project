@@ -6,7 +6,7 @@ from scipy import stats, optimize
 
 SEED = 598
 ALPHA = 0.05
-ROOT = Path(__file__).resolve().parent.parent          # repository root
+ROOT = Path(__file__).resolve().parent                 # repository root (scripts and data sit together)
 RESULTS = str(ROOT / "results")
 Path(RESULTS).mkdir(exist_ok=True)
 
